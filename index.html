@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JINI — Shopping Host &amp; MC Portfolio</title>
+<meta name="description" content="쇼호스트 겸 MC JINI의 포트폴리오. 라이브 커머스, 행사 MC, 브랜드 앰배서더, 유튜브 콘텐츠." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+
+<style>
+  /* ---------- Tokens ---------- */
+  :root {
+    --bg: #FAF8F5;
+    --bg-warm: #F2EDE5;
+    --ink: #1A1A1A;
+    --ink-60: rgba(26, 26, 26, 0.6);
+    --ink-40: rgba(26, 26, 26, 0.4);
+    --ink-15: rgba(26, 26, 26, 0.15);
+    --ink-08: rgba(26, 26, 26, 0.08);
+    --burgundy: #5C1F2A;
+    --burgundy-dark: #421520;
+    --nude: #C9A789; /* warm neutral accent */
+    --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+    --display: "Cormorant Garamond", "Times New Roman", serif;
+    --mono: "SF Mono", "JetBrains Mono", "Courier New", monospace;
+    --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.65;
+    letter-spacing: -0.005em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; background: none; border: none; cursor: pointer; color: inherit; }
+  input, textarea { font: inherit; color: inherit; }
+
+  ::selection { background: var(--burgundy); color: var(--bg); }
+
+  /* ---------- Layout ---------- */
+  .container {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 56px;
+  }
+  .section {
+    padding: 160px 0;
+    position: relative;
+  }
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--ink-60);
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .section-label::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: var(--ink);
+  }
+  .section-heading {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(44px, 5.2vw, 72px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.2em;
+  }
+  .section-heading em { font-style: italic; color: var(--burgundy); }
+  .section-sub {
+    font-size: 17px;
+    color: var(--ink-60);
+    max-width: 520px;
+    line-height: 1.7;
+  }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 22px 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.4s var(--ease), backdrop-filter 0.4s var(--ease), padding 0.4s var(--ease), border-color 0.4s var(--ease);
+    border-bottom: 1px solid transparent;
+  }
+  .nav.scrolled {
+    background: rgba(250, 248, 245, 0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    padding: 16px 56px;
+    border-bottom-color: var(--ink-08);
+  }
+  .nav-logo {
+    font-family: var(--display);
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .nav-logo-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--burgundy);
+    display: inline-block;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 44px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink);
+    position: relative;
+    padding: 6px 0;
+  }
+  .nav-links a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--burgundy);
+    transition: width 0.4s var(--ease);
+  }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    padding: 12px 22px;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    transition: all 0.4s var(--ease);
+  }
+  .nav-cta:hover {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .nav-toggle {
+    display: none;
+    width: 28px;
+    height: 20px;
+    position: relative;
+    z-index: 110;
+  }
+  .nav-toggle span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 1.5px;
+    background: var(--ink);
+    transition: all 0.35s var(--ease);
+  }
+  .nav-toggle span:nth-child(1) { top: 4px; }
+  .nav-toggle span:nth-child(2) { top: 50%; transform: translateY(-50%); }
+  .nav-toggle span:nth-child(3) { bottom: 4px; }
+  .nav-toggle.open span:nth-child(1) { top: 50%; transform: translateY(-50%) rotate(45deg); }
+  .nav-toggle.open span:nth-child(2) { opacity: 0; }
+  .nav-toggle.open span:nth-child(3) { bottom: 50%; transform: translateY(50%) rotate(-45deg); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    position: relative;
+    padding-top: 90px;
+  }
+  .hero-image {
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-warm);
+  }
+  .hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    transform: scale(1.05);
+    animation: kenburns 18s ease-in-out infinite alternate;
+  }
+  @keyframes kenburns {
+    0% { transform: scale(1.05) translate(0, 0); }
+    100% { transform: scale(1.14) translate(-1.5%, -2%); }
+  }
+  .hero-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(26,26,26,0.18) 100%);
+    pointer-events: none;
+  }
+  .hero-image-caption {
+    position: absolute;
+    bottom: 32px;
+    left: 32px;
+    color: #fff;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    opacity: 0.85;
+    z-index: 2;
+  }
+  .hero-content {
+    padding: 80px 72px 80px 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ink-60);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .hero-eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: var(--burgundy);
+  }
+  .hero-name {
+    font-family: var(--display);
+    font-size: clamp(72px, 10vw, 148px);
+    font-weight: 400;
+    line-height: 0.88;
+    letter-spacing: -0.03em;
+    margin: 28px 0 20px;
+    color: var(--ink);
+  }
+  .hero-name .italic {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--burgundy);
+  }
+  .hero-role {
+    font-family: var(--display);
+    font-style: italic;
+    font-size: clamp(22px, 2.2vw, 28px);
+    font-weight: 400;
+    color: var(--burgundy);
+    margin-bottom: 28px;
+    letter-spacing: 0.01em;
+  }
+  .hero-tagline {
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--ink);
+    max-width: 380px;
+    letter-spacing: -0.01em;
+    font-weight: 400;
+  }
+  .hero-actions {
+    margin-top: 56px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 18px 32px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    transition: background 0.5s var(--ease), color 0.5s var(--ease), border-color 0.5s var(--ease), transform 0.15s var(--ease);
+    will-change: transform;
+  }
+  .btn-primary {
+    background: var(--burgundy);
+    color: var(--bg);
+    border: 1px solid var(--burgundy);
+  }
+  .btn-primary:hover { background: var(--burgundy-dark); border-color: var(--burgundy-dark); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--ink);
+  }
+  .btn-secondary:hover { background: var(--ink); color: var(--bg); }
+  .btn .arrow { width: 14px; height: 10px; transition: transform 0.4s var(--ease); }
+  .btn:hover .arrow { transform: translateX(3px); }
+
+  .hero-meta {
+    position: absolute;
+    bottom: 48px;
+    right: 72px;
+    left: 72px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--ink-60);
+  }
+  .hero-meta .scroll-indicator {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-meta .scroll-line {
+    width: 48px;
+    height: 1px;
+    background: var(--ink-40);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-meta .scroll-line::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    transform-origin: left;
+    animation: scrollline 2.4s var(--ease) infinite;
+  }
+  @keyframes scrollline {
+    0% { transform: scaleX(0); transform-origin: left; }
+    50% { transform: scaleX(1); transform-origin: left; }
+    50.01% { transform-origin: right; }
+    100% { transform: scaleX(0); transform-origin: right; }
+  }
+
+  /* ---------- About ---------- */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 96px;
+    align-items: start;
+  }
+  .about-text p {
+    font-size: 18px;
+    line-height: 1.85;
+    margin-bottom: 1.2em;
+    color: var(--ink);
+    letter-spacing: -0.005em;
+  }
+  .about-text p:last-of-type { color: var(--ink-60); }
+  .about-signature {
+    margin-top: 56px;
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 32px;
+    color: var(--burgundy);
+    letter-spacing: 0.01em;
+  }
+  .about-images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    position: sticky;
+    top: 120px;
+  }
+  .about-img-frame {
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-warm);
+  }
+  .about-img-frame.tall {
+    aspect-ratio: 3 / 4;
+    grid-row: span 2;
+    margin-top: 48px;
+  }
+  .about-img-frame.short {
+    aspect-ratio: 3 / 4;
+  }
+  .about-img-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s var(--ease);
+  }
+  .about-img-frame:hover img { transform: scale(1.04); }
+
+  .stats {
+    margin-top: 120px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--ink-15);
+    border-bottom: 1px solid var(--ink-15);
+  }
+  .stat {
+    padding: 56px 40px;
+    position: relative;
+  }
+  .stat + .stat { border-left: 1px solid var(--ink-15); }
+  .stat-num {
+    font-family: var(--display);
+    font-size: clamp(56px, 6vw, 88px);
+    line-height: 1;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+  }
+  .stat-num .plus {
+    font-size: 0.45em;
+    color: var(--burgundy);
+    font-style: italic;
+  }
+  .stat-label {
+    margin-top: 16px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--ink-60);
+  }
+  .stat-desc {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--ink-60);
+    line-height: 1.5;
+  }
+
+  /* ---------- Specialties ---------- */
+  .specialties {
+    background: var(--bg-warm);
+  }
+  .specialties-head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: end;
+    margin-bottom: 80px;
+  }
+  .specialties-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .spec-card {
+    background: var(--bg);
+    padding: 40px 32px 36px;
+    display: flex;
+    flex-direction: column;
+    min-height: 340px;
+    border: 1px solid transparent;
+    transition: border-color 0.5s var(--ease), transform 0.5s var(--ease);
+    position: relative;
+    overflow: hidden;
+  }
+  .spec-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--burgundy);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s var(--ease);
+  }
+  .spec-card:hover::before { transform: scaleX(1); }
+  .spec-card:hover { transform: translateY(-4px); }
+  .spec-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    color: var(--ink-40);
+    margin-bottom: 28px;
+  }
+  .spec-title {
+    font-family: var(--display);
+    font-size: 30px;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+  .spec-title-kr {
+    font-size: 13px;
+    color: var(--ink-60);
+    margin-bottom: 20px;
+    letter-spacing: 0;
+  }
+  .spec-desc {
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--ink);
+    flex-grow: 1;
+  }
+  .spec-tags {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--ink-08);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .spec-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-60);
+    padding: 5px 10px;
+    background: var(--bg-warm);
+    border-radius: 2px;
+  }
+
+  /* ---------- Featured Work ---------- */
+  .work-head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: end;
+    margin-bottom: 72px;
+  }
+  .work-filter {
+    display: flex;
+    gap: 6px;
+    justify-self: end;
+  }
+  .filter-btn {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    padding: 10px 16px;
+    color: var(--ink-60);
+    border: 1px solid var(--ink-15);
+    border-radius: 999px;
+    transition: all 0.3s var(--ease);
+  }
+  .filter-btn:hover { color: var(--ink); border-color: var(--ink); }
+  .filter-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 24px 24px;
+  }
+  .work-card {
+    grid-column: span 2;
+    cursor: pointer;
+    display: block;
+    transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+  }
+  .work-card.hidden { display: none; }
+  .work-card.feature { grid-column: span 3; }
+  .work-card.portrait { grid-column: span 2; }
+  .work-thumb {
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-warm);
+    aspect-ratio: 16 / 9;
+    margin-bottom: 20px;
+  }
+  .work-card.feature .work-thumb { aspect-ratio: 4 / 3; }
+  .work-card.portrait .work-thumb { aspect-ratio: 3 / 4; }
+  .work-thumb img.focus-top { object-position: center 18%; }
+  .work-thumb img.focus-face { object-position: center 22%; }
+  .work-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1s var(--ease);
+  }
+  .work-thumb .placeholder {
+    width: 100%; height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      repeating-linear-gradient(
+        45deg,
+        var(--bg-warm),
+        var(--bg-warm) 14px,
+        rgba(201, 167, 137, 0.18) 14px,
+        rgba(201, 167, 137, 0.18) 28px
+      );
+    color: var(--ink-60);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 24px;
+  }
+  .work-card:hover .work-thumb img { transform: scale(1.06); }
+
+  .work-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(26,26,26,0) 40%, rgba(26,26,26,0.78) 100%);
+    opacity: 0;
+    transition: opacity 0.5s var(--ease);
+    display: flex;
+    align-items: flex-end;
+    padding: 28px;
+  }
+  .work-card:hover .work-overlay { opacity: 1; }
+  .work-overlay-text {
+    color: #fff;
+    font-size: 14px;
+    line-height: 1.5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 20px;
+    transform: translateY(10px);
+    transition: transform 0.5s var(--ease);
+  }
+  .work-card:hover .work-overlay-text { transform: translateY(0); }
+  .work-overlay-arrow {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .work-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    padding: 6px 10px;
+    background: var(--bg);
+    color: var(--ink);
+    border-radius: 2px;
+  }
+  .work-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-60);
+    margin-bottom: 8px;
+  }
+  .work-title {
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .work-client {
+    font-size: 13.5px;
+    color: var(--ink-60);
+  }
+
+  /* ---------- Brands ---------- */
+  .brands {
+    padding: 120px 0;
+    background: var(--ink);
+    color: var(--bg);
+    overflow: hidden;
+  }
+  .brands .section-label { color: rgba(250,248,245,0.6); }
+  .brands .section-label::before { background: var(--bg); }
+  .brands-head {
+    text-align: center;
+    margin-bottom: 72px;
+  }
+  .brands-head .section-label { justify-content: center; display: inline-flex; }
+  .brands-heading {
+    font-family: var(--display);
+    font-size: clamp(36px, 4.5vw, 56px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .brands-heading em { font-style: italic; color: var(--nude); }
+  .ticker {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .ticker-track {
+    display: flex;
+    gap: 80px;
+    width: max-content;
+    animation: ticker 38s linear infinite;
+    padding: 20px 0;
+  }
+  .ticker:hover .ticker-track { animation-play-state: paused; }
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .brand-mark {
+    flex-shrink: 0;
+    font-family: var(--display);
+    font-size: 34px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: rgba(250, 248, 245, 0.55);
+    text-transform: uppercase;
+    transition: color 0.4s var(--ease);
+    white-space: nowrap;
+    padding: 0 8px;
+    position: relative;
+  }
+  .brand-mark:hover { color: var(--bg); }
+  .brand-mark .sub {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    display: block;
+    color: rgba(250,248,245,0.35);
+    margin-top: 4px;
+    text-transform: none;
+    font-weight: 400;
+    font-style: normal;
+  }
+  .brand-mark.italic { font-style: italic; }
+  .brand-divider {
+    flex-shrink: 0;
+    width: 1px;
+    background: rgba(250,248,245,0.15);
+    align-self: stretch;
+  }
+
+  /* ---------- Contact ---------- */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 120px;
+    align-items: start;
+  }
+  .contact-heading {
+    font-family: var(--display);
+    font-size: clamp(44px, 5vw, 72px);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 40px;
+  }
+  .contact-heading em { font-style: italic; color: var(--burgundy); }
+  .contact-lead {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--ink-60);
+    max-width: 420px;
+    margin-bottom: 56px;
+  }
+  .contact-details {
+    border-top: 1px solid var(--ink-15);
+    padding-top: 32px;
+  }
+  .contact-row {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 24px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--ink-08);
+    align-items: baseline;
+  }
+  .contact-row-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--ink-40);
+  }
+  .contact-row-value {
+    font-size: 17px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: color 0.3s var(--ease);
+  }
+  a.contact-row-value:hover { color: var(--burgundy); }
+
+  .form {
+    background: var(--bg);
+    border: 1px solid var(--ink-15);
+    padding: 48px;
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .form-field {
+    margin-bottom: 28px;
+    position: relative;
+  }
+  .form-field label {
+    display: block;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-60);
+    margin-bottom: 10px;
+  }
+  .form-field label .req { color: var(--burgundy); }
+  .form-field input,
+  .form-field textarea {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--ink-15);
+    padding: 10px 0 12px;
+    font-size: 16px;
+    color: var(--ink);
+    transition: border-color 0.3s var(--ease);
+    border-radius: 0;
+    font-family: var(--sans);
+  }
+  .form-field textarea { resize: vertical; min-height: 100px; }
+  .form-field input:focus,
+  .form-field textarea:focus {
+    outline: none;
+    border-bottom-color: var(--burgundy);
+  }
+  .form-field input::placeholder,
+  .form-field textarea::placeholder {
+    color: var(--ink-40);
+  }
+  .form-submit {
+    margin-top: 16px;
+    width: 100%;
+    padding: 20px;
+    background: var(--ink);
+    color: var(--bg);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    border-radius: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: background 0.4s var(--ease);
+  }
+  .form-submit:hover { background: var(--burgundy); }
+  .form-note {
+    margin-top: 20px;
+    font-size: 12px;
+    color: var(--ink-40);
+    line-height: 1.5;
+  }
+
+  /* ---------- Footer ---------- */
+  .footer {
+    padding: 80px 0 48px;
+    border-top: 1px solid var(--ink-15);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 80px;
+  }
+  .footer-logo {
+    font-family: var(--display);
+    font-size: clamp(100px, 14vw, 220px);
+    font-weight: 400;
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+  }
+  .footer-logo em { font-style: italic; color: var(--burgundy); }
+  .footer-col h4 {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--ink-60);
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 12px; font-size: 15px; }
+  .footer-col a { transition: color 0.3s var(--ease); }
+  .footer-col a:hover { color: var(--burgundy); }
+  .footer-bottom {
+    padding-top: 32px;
+    border-top: 1px solid var(--ink-08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-40);
+  }
+
+  /* ---------- Reveal animations ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 1s var(--ease-out), transform 1s var(--ease-out);
+  }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ---------- Mobile menu ---------- */
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    z-index: 105;
+    transform: translateY(-100%);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.6s var(--ease), visibility 0s linear 0.6s;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 48px;
+  }
+  .mobile-menu.open {
+    transform: translateY(0);
+    visibility: visible;
+    pointer-events: auto;
+    transition: transform 0.6s var(--ease), visibility 0s linear 0s;
+  }
+  .mobile-menu ul { list-style: none; }
+  .mobile-menu li { margin-bottom: 24px; overflow: hidden; }
+  .mobile-menu li a {
+    font-family: var(--display);
+    font-size: 48px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    display: block;
+    transform: translateY(100%);
+    transition: transform 0.6s var(--ease);
+    transition-delay: 0.1s;
+  }
+  .mobile-menu.open li a { transform: translateY(0); }
+  .mobile-menu.open li:nth-child(2) a { transition-delay: 0.2s; }
+  .mobile-menu.open li:nth-child(3) a { transition-delay: 0.3s; }
+  .mobile-menu.open li:nth-child(4) a { transition-delay: 0.4s; }
+  .mobile-menu-footer {
+    margin-top: 60px;
+    padding-top: 32px;
+    border-top: 1px solid var(--ink-15);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--ink-60);
+  }
+  .mobile-menu-footer a { display: block; margin-top: 10px; color: var(--ink); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1024px) {
+    .container { padding: 0 40px; }
+    .section { padding: 120px 0; }
+    .nav { padding: 18px 40px; }
+    .nav.scrolled { padding: 14px 40px; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-image { height: 70vh; min-height: 480px; }
+    .hero-content { padding: 64px 40px; }
+    .hero-meta { position: static; margin-top: 48px; padding: 0; }
+    .about-grid { grid-template-columns: 1fr; gap: 60px; }
+    .about-images { position: static; }
+    .specialties-grid { grid-template-columns: repeat(2, 1fr); }
+    .specialties-head, .work-head { grid-template-columns: 1fr; gap: 32px; align-items: start; }
+    .work-filter { justify-self: start; }
+    .work-grid { grid-template-columns: repeat(4, 1fr); }
+    .work-card { grid-column: span 2; }
+    .work-card.feature { grid-column: span 4; }
+    .work-card.portrait { grid-column: span 2; }
+    .contact-grid { grid-template-columns: 1fr; gap: 60px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 48px; }
+  }
+  @media (max-width: 720px) {
+    .container { padding: 0 24px; }
+    .section { padding: 96px 0; }
+    .nav, .nav.scrolled { padding: 16px 24px; }
+    .nav-links, .nav-cta { display: none; }
+    .nav-toggle { display: block; }
+    .hero-content { padding: 48px 24px; }
+    .hero-name { font-size: clamp(68px, 18vw, 120px); }
+    .hero-actions { flex-direction: column; align-items: stretch; }
+    .btn { width: 100%; }
+    .stats { grid-template-columns: 1fr; }
+    .stat + .stat { border-left: none; border-top: 1px solid var(--ink-15); }
+    .specialties-grid { grid-template-columns: 1fr; }
+    .work-grid { grid-template-columns: 1fr; gap: 48px; }
+    .work-card, .work-card.feature, .work-card.portrait { grid-column: span 1; }
+    .form { padding: 28px; }
+    .form-row { grid-template-columns: 1fr; }
+    .contact-row { grid-template-columns: 100px 1fr; gap: 16px; }
+    .footer-bottom { flex-direction: column; gap: 16px; align-items: flex-start; }
+    .brand-mark { font-size: 26px; }
+    .ticker-track { gap: 56px; }
+    .mobile-menu li a { font-size: 38px; }
+    .about-images { grid-template-columns: 1fr 1fr; }
+    .about-img-frame.tall { grid-row: auto; margin-top: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== NAV ===================== -->
+<nav class="nav" id="nav">
+  <a href="#top" class="nav-logo" aria-label="JINI 홈">
+    <span>JINI</span>
+    <span class="nav-logo-dot" aria-hidden="true"></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#specialties">Specialties</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">섭외 문의</a>
+  <button class="nav-toggle" id="navToggle" aria-label="메뉴 열기" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="#about" data-close>About</a></li>
+    <li><a href="#work" data-close>Work</a></li>
+    <li><a href="#specialties" data-close>Specialties</a></li>
+    <li><a href="#contact" data-close>Contact</a></li>
+  </ul>
+  <div class="mobile-menu-footer">
+    <div>Inquiries</div>
+    <a href="mailto:jinifolio@gmail.com">jinifolio@gmail.com</a>
+    <a href="https://instagram.com/votipurr" target="_blank" rel="noopener">@votipurr</a>
+  </div>
+</div>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero" id="top">
+  <div class="hero-image">
+    <img src="./assets/no1.jpg" alt="쇼호스트 김서진(JINI) 메인 프로필 사진" />
+    <div class="hero-image-caption">Portfolio — MMXXVI</div>
+  </div>
+  <div class="hero-content">
+    <div>
+      <div class="hero-eyebrow">Shopping Host &amp; MC</div>
+      <h1 class="hero-name">JI<span class="italic">N</span>I</h1>
+      <div class="hero-role">— 쇼호스트 &amp; 전문 MC</div>
+      <p class="hero-tagline">라이브 커머스를 무대로,<br />브랜드의 언어로 말합니다.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary magnetic">
+          섭외 문의하기
+          <svg class="arrow" viewBox="0 0 14 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5H13M13 5L9 1M13 5L9 9" stroke="currentColor" stroke-width="1.2"/></svg>
+        </a>
+        <a href="#work" class="btn btn-secondary magnetic">
+          포트폴리오 보기
+          <svg class="arrow" viewBox="0 0 14 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5H13M13 5L9 1M13 5L9 9" stroke="currentColor" stroke-width="1.2"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="hero-meta">
+      <div>Seoul · Based</div>
+      <div class="scroll-indicator">
+        <span>Scroll</span>
+        <span class="scroll-line"></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== ABOUT ===================== -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="section-label reveal">Ch. 01 — About</div>
+        <h2 class="section-heading reveal">Presence &amp; <em>precision.</em></h2>
+        <div style="height: 48px;"></div>
+        <p class="reveal reveal-delay-1">
+          쇼호스트이자 MC, <strong>김서진</strong>입니다. 라이브 커머스와 기업 행사 무대를 오가며, 브랜드가 전하고 싶은 메시지를 정제된 언어와 리듬으로 풀어냅니다.
+        </p>
+        <p class="reveal reveal-delay-2">
+          카메라 앞에서 가장 중요한 것은 <em>진정성</em>이라고 믿습니다. 제품 한 컷, 멘트 한 줄에도 브랜드의 톤과 소비자의 시선을 함께 고려하며, 방송 전체의 흐름을 설계합니다.
+        </p>
+        <p class="reveal reveal-delay-3">
+          뷰티·패션·리빙 라이브를 진행했고, SNS로 많은 브랜드와 협업했으며 국회 행사의 공식 MC로도 활동하고 있습니다. 차분한 전달력과 현장 대응력이 강점입니다.
+        </p>
+        <div class="about-signature reveal reveal-delay-4">— Seojin Kim</div>
+      </div>
+      <div class="about-images">
+        <div class="about-img-frame tall reveal">
+          <img src="./assets/no4.png" alt="김서진 프로필 사진 — 코랄 드레스 MC 룩" />
+        </div>
+        <div class="about-img-frame short reveal reveal-delay-2">
+          <img src="./assets/no2.jpg" alt="김서진 프로필 사진 — 뷰티 클로즈업" />
+        </div>
+        <div class="about-img-frame short reveal reveal-delay-3">
+          <img src="./assets/no3.jpg" alt="김서진 프로필 사진 — 측면 화보" />
+        </div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat reveal">
+        <div class="stat-num">100<span class="plus">+</span></div>
+        <div class="stat-label">Live Broadcasts</div>
+        <div class="stat-desc">누적 라이브 커머스 방송 횟수</div>
+      </div>
+      <div class="stat reveal reveal-delay-1">
+        <div class="stat-num">30<span class="plus">+</span></div>
+        <div class="stat-label">Brand Collaborations</div>
+        <div class="stat-desc">패션·뷰티·리빙 전반 협업 브랜드</div>
+      </div>
+      <div class="stat reveal reveal-delay-2">
+        <div class="stat-num">3<span class="plus">+</span></div>
+        <div class="stat-label">Years On Air</div>
+        <div class="stat-desc">쇼호스트 &amp; MC 활동 경력</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SPECIALTIES ===================== -->
+<section class="section specialties" id="specialties">
+  <div class="container">
+    <div class="specialties-head">
+      <div>
+        <div class="section-label reveal">Ch. 02 — Specialties</div>
+        <h2 class="section-heading reveal">What I <em>do.</em></h2>
+      </div>
+      <p class="section-sub reveal reveal-delay-1">
+        라이브 커머스부터 오프라인 행사, 브랜드 콘텐츠까지. 카메라와 마이크가 있는 모든 자리에서 브랜드의 첫인상을 설계합니다.
+      </p>
+    </div>
+
+    <div class="specialties-grid">
+      <article class="spec-card reveal">
+        <div class="spec-num">01 / 04</div>
+        <h3 class="spec-title">Live Commerce</h3>
+        <div class="spec-title-kr">라이브 커머스</div>
+        <p class="spec-desc">네이버 쇼핑라이브 중심으로 패션·뷰티·리빙 카테고리 진행. 제품 이해도와 시청자 페이싱을 균형 있게 설계합니다.</p>
+        <div class="spec-tags">
+          <span class="spec-tag">Naver Shopping Live</span>
+          <span class="spec-tag">Fashion</span>
+          <span class="spec-tag">Beauty</span>
+        </div>
+      </article>
+
+      <article class="spec-card reveal reveal-delay-1">
+        <div class="spec-num">02 / 04</div>
+        <h3 class="spec-title">Event MC</h3>
+        <div class="spec-title-kr">행사 MC · 사회</div>
+        <p class="spec-desc">기업 컨퍼런스, 정부·공공 행사, 브랜드 론칭 이벤트 공식 사회. 격식과 친근함의 톤을 자유롭게 조율합니다.</p>
+        <div class="spec-tags">
+          <span class="spec-tag">Corporate</span>
+          <span class="spec-tag">Gov &amp; Public</span>
+          <span class="spec-tag">Launch</span>
+        </div>
+      </article>
+
+      <article class="spec-card reveal reveal-delay-2">
+        <div class="spec-num">03 / 04</div>
+        <h3 class="spec-title">Brand Ambassador</h3>
+        <div class="spec-title-kr">브랜드 앰배서더</div>
+        <p class="spec-desc">장기 협업 기반의 브랜드 얼굴로 캠페인, 화보, 콘텐츠, 오프라인 활동까지 이어지는 통합 스토리를 전합니다.</p>
+        <div class="spec-tags">
+          <span class="spec-tag">Campaign</span>
+          <span class="spec-tag">Editorial</span>
+          <span class="spec-tag">Longform</span>
+        </div>
+      </article>
+
+      <article class="spec-card reveal reveal-delay-3">
+        <div class="spec-num">04 / 04</div>
+        <h3 class="spec-title">YouTube &amp; Social</h3>
+        <div class="spec-title-kr">유튜브 &amp; SNS 콘텐츠</div>
+        <p class="spec-desc">라디오·뉴스 출연부터 릴스, 브이로그형 콘텐츠까지. 플랫폼 톤앤매너에 맞는 호흡으로 제작에 참여합니다.</p>
+        <div class="spec-tags">
+          <span class="spec-tag">BTN Radio</span>
+          <span class="spec-tag">Instagram</span>
+          <span class="spec-tag">YouTube</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FEATURED WORK ===================== -->
+<section class="section" id="work">
+  <div class="container">
+    <div class="work-head">
+      <div>
+        <div class="section-label reveal">Ch. 03 — Featured Work</div>
+        <h2 class="section-heading reveal">Selected <em>Works.</em></h2>
+      </div>
+      <div class="work-filter reveal reveal-delay-1">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="live">Live</button>
+        <button class="filter-btn" data-filter="mc">MC</button>
+        <button class="filter-btn" data-filter="social">Social</button>
+      </div>
+    </div>
+
+    <div class="work-grid" id="workGrid">
+      <a class="work-card feature reveal" data-cat="live" href="https://view.shoppinglive.naver.com/replays/1885433?channelId=239341&sortType=LATEST&swipe=%7B%22referrerType%22%3A%22CHANNEL_HOME%22%2C%22pagerType%22%3A%22REPLAY%22%2C%22sortType%22%3A%22LATEST%22%2C%22referrerKey%22%3A%22239341%22%7D&fm=shoppinglive&sn=home" target="_blank" rel="noopener" aria-label="네이버 쇼핑라이브 시텐 방송 보기">
+        <div class="work-thumb">
+          <img src="./assets/no7.jpg" alt="네이버 쇼핑라이브 시텐 토트백 방송 스틸컷" />
+          <div class="work-badge">Live Commerce</div>
+          <div class="work-overlay">
+            <div class="work-overlay-text">
+              <span>시텐 패딩 토트백·숄더백·파우치 라이브.</span>
+              <span class="work-overlay-arrow"><svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 5H13M13 5L9 1M13 5L9 9" stroke="currentColor" stroke-width="1.2"/></svg></span>
+            </div>
+          </div>
+        </div>
+        <div class="work-meta"><span>Mordpick · Bag</span><span>2025</span></div>
+        <h3 class="work-title">&lt;시텐(CITEN)&gt; 라이브</h3>
+        <p class="work-client">Naver Shopping Live · 진행 호스트</p>
+      </a>
+
+      <a class="work-card feature reveal reveal-delay-1" data-cat="live" href="https://view.shoppinglive.naver.com/replays/1884647?fm=shoppinglive&sn=share" target="_blank" rel="noopener" aria-label="네이버 쇼핑라이브 요시다 포터 방송 보기">
+        <div class="work-thumb">
+          <img src="./assets/no8.jpg" alt="네이버 쇼핑라이브 요시다 포터 방송 스틸컷" />
+          <div class="work-badge">Live Commerce</div>
+          <div class="work-overlay">
+            <div class="work-overlay-text">
+              <span>요시다 포터 NEW 숄더백·브리프케이스 라이브.</span>
+              <span class="work-overlay-arrow"><svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 5H13M13 5L9 1M13 5L9 9" stroke="currentColor" stroke-width="1.2"/></svg></span>
+            </div>
+          </div>
+        </div>
+        <div class="work-meta"><span>Mordpick · Bag</span><span>2025</span></div>
+        <h3 class="work-title">&lt;요시다 포터&gt; 라이브</h3>
+        <p class="work-client">Naver Shopping Live · 진행 호스트</p>
+      </a>
+
+      <a class="work-card reveal" data-cat="live" href="https://view.shoppinglive.naver.com/replays/1843099?dtm_medium=share&dtm_source=liveviewer&fm=shoppinglive&from=share&sn=share" target="_blank" rel="noopener" aria-label="네이버 쇼핑라이브 꼼데가르송 방송 보기">
+        <div class="work-thumb">
+          <img src="./assets/no6.jpg" alt="네이버 쇼핑라이브 꼼데가르송 방송 스틸컷" />
+          <div class="work-badge">Live</div>
+          <div class="work-overlay">
+            <div class="work-overlay-text">
+              <span>꼼데가르송 가디건·티셔츠·셔츠 라이브.</span>
+              <span class="work-overlay-arrow"><svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 5H13M13 5L9 1M13 5L9 9" stroke="currentColor" stroke-width="1.2"/></svg></span>
+            </div>
+          </div>
+        </div>
+        <div class="work-meta"><span>Mordpick · Fashion</span><span>2025</span></div>
+        <h3 class="work-title">&lt;꼼데가르송&gt; 쇼핑 라이브</h3>
+        <p class="work-client">Naver Shopping Live</p>
+      </a>
+
+      <a class="work-card reveal reveal-delay-1" data-cat="live" href="https://view.shoppinglive.naver.com/replays/1845324?dtm_medium=share&dtm_source=liveviewer&fm=shoppinglive&from=share&sn=share" target="_blank" rel="noopener" aria-label="네이버 쇼핑라이브 래시 방송 보기">
+        <div class="work-thumb">
+          <img src="./assets/no5.jpg" alt="네이버 쇼핑라이브 래시 방송 스틸컷" />
+          <div class="work-badge">Live</div>
+          <div class="work-overlay">
+            <div class="work-overlay-text">
+              <span>래시 클렌징밤 각질제거 라이브. 뷰티 카테고리 진행.</span>
+              <span class="work-overlay-arrow"><svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 5H13M13 5L9 1M13 5L9 9" stroke="currentColor" stroke-width="1.2"/></svg></span>
+            </div>
+          </div>
+        </div>
+        <div class="work-meta"><span>SY Cosmetics · Beauty</span><span>2025</span></div>
+        <h3 class="work-title">&lt;래시&gt; 뷰티 라이브</h3>
+        <p class="work-client">Naver Shopping Live</p>
+      </a>
+
+      <a class="work-card reveal reveal-delay-2" data-cat="mc" href="https://www.youtube.com/watch?si=OfmM3bY-i3mTymSK&v=xxYZnciutxw&feature=youtu.be" target="_blank" rel="noopener" aria-label="한화 라이프플러스 크리에이터 캠퍼스 MC">
+        <div class="work-thumb">
+          <img src="./assets/no9.jpg" alt="한화 라이프플러스 크리에이터 캠퍼스 MC 현장" />
+          <div class="work-badge">Event MC</div>
+          <div class="work-overlay">
+            <div class="work-overlay-text">
+              <span>한화 라이프플러스 크리에이터 캠퍼스 진행 MC.</span>
+              <span class="work-overlay-arrow"><svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 5H13M13 5L9 1M13 5L9 9" stroke="currentColor" stroke-width="1.2"/></svg></span>
+            </div>
+          </div>
+        </div>
+        <div class="work-meta"><span>Hanwha LIFEPLUS</span><span>2024</span></div>
+        <h3 class="work-title">라이프플러스 크리에이터 캠퍼스</h3>
+        <p class="work-client">한화 · 진행 MC</p>
+      </a>
+
+      <a class="work-card reveal reveal-delay-3" data-cat="mc" href="https://www.youtube.com/watch?si=kA5c0g1Bdq6kFQFC&v=1paWTJDeCn4&feature=youtu.be" target="_blank" rel="noopener" aria-label="엠엘비큐 MC">
+        <div class="work-thumb">
+          <img src="./assets/no10.jpg" alt="엠엘비큐 팟캐스트 진행 스틸컷" />
+          <div class="work-badge">Host</div>
+          <div class="work-overlay">
+            <div class="work-overlay-text">
+              <span>야구 토크 콘텐츠 '엠엘비큐' 공동 MC.</span>
+              <span class="work-overlay-arrow"><svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 5H13M13 5L9 1M13 5L9 9" stroke="currentColor" stroke-width="1.2"/></svg></span>
+            </div>
+          </div>
+        </div>
+        <div class="work-meta"><span>Sports Content</span><span>2024</span></div>
+        <h3 class="work-title">엠엘비큐 프로그램 MC</h3>
+        <p class="work-client">야구 토크 콘텐츠 · 진행</p>
+      </a>
+
+      <a class="work-card reveal" data-cat="mc" href="https://www.youtube.com/watch?si=-Kvf4VStvHQluJ9C&v=PFi8bHpPiec&feature=youtu.be" target="_blank" rel="noopener" aria-label="BTN 라디오 주간 날씨 기상캐스터">
+        <div class="work-thumb">
+          <img src="./assets/no11.jpg" alt="BTN 라디오 주간 날씨 기상캐스터 진행" class="focus-top" />
+          <div class="work-badge">Weather Caster</div>
+          <div class="work-overlay">
+            <div class="work-overlay-text">
+              <span>BTN 라디오 주간 날씨 코너 기상캐스터.</span>
+              <span class="work-overlay-arrow"><svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 5H13M13 5L9 1M13 5L9 9" stroke="currentColor" stroke-width="1.2"/></svg></span>
+            </div>
+          </div>
+        </div>
+        <div class="work-meta"><span>BTN Radio</span><span>2024</span></div>
+        <h3 class="work-title">주간 날씨 기상캐스터</h3>
+        <p class="work-client">BTN 라디오 · 진행</p>
+      </a>
+
+      <a class="work-card reveal reveal-delay-1" data-cat="mc" href="#" aria-label="국회의사당 청년의날 기념식 사회자">
+        <div class="work-thumb">
+          <img src="./assets/no12.jpg" alt="국회의사당 청년의날 기념식 사회자 현장" />
+          <div class="work-badge">Event MC</div>
+          <div class="work-overlay">
+            <div class="work-overlay-text">
+              <span>국회의사당 &lt;청년의날 기념식&gt; 공식 사회자.</span>
+              <span class="work-overlay-arrow"><svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 5H13M13 5L9 1M13 5L9 9" stroke="currentColor" stroke-width="1.2"/></svg></span>
+            </div>
+          </div>
+        </div>
+        <div class="work-meta"><span>National Assembly</span><span>2024</span></div>
+        <h3 class="work-title">청년의날 기념식 사회자</h3>
+        <p class="work-client">국회의사당 · 공식 사회</p>
+      </a>
+
+      <a class="work-card reveal reveal-delay-2" data-cat="social" href="https://youtu.be/UnWLzqSAawY?si=oA3DdzTa00B7sOn8" target="_blank" rel="noopener" aria-label="2025 글로벌 춘향 선발대회 본선 진출">
+        <div class="work-thumb">
+          <img src="./assets/no13.png" alt="2025 글로벌 춘향 선발대회 본선 스틸컷" />
+          <div class="work-badge">Pageant</div>
+          <div class="work-overlay">
+            <div class="work-overlay-text">
+              <span>2025 글로벌 춘향 선발대회 본선 진출자.</span>
+              <span class="work-overlay-arrow"><svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 5H13M13 5L9 1M13 5L9 9" stroke="currentColor" stroke-width="1.2"/></svg></span>
+            </div>
+          </div>
+        </div>
+        <div class="work-meta"><span>Chunhyang Festival</span><span>2025</span></div>
+        <h3 class="work-title">글로벌 춘향 선발대회 본선</h3>
+        <p class="work-client">본선 진출 · 공식 영상</p>
+      </a>
+
+      <a class="work-card portrait reveal reveal-delay-3" data-cat="social" href="#" aria-label="올리브영 조선미녀 메인모델">
+        <div class="work-thumb">
+          <img src="./assets/no14.jpg" alt="올리브영 조선미녀 메인모델 화보" class="focus-face" />
+          <div class="work-badge">Main Model</div>
+          <div class="work-overlay">
+            <div class="work-overlay-text">
+              <span>올리브영 &lt;조선미녀&gt; 데일리 틴티드 선세럼 메인모델.</span>
+              <span class="work-overlay-arrow"><svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 5H13M13 5L9 1M13 5L9 9" stroke="currentColor" stroke-width="1.2"/></svg></span>
+            </div>
+          </div>
+        </div>
+        <div class="work-meta"><span>Olive Young · 조선미녀</span><span>2025</span></div>
+        <h3 class="work-title">&lt;조선미녀&gt; 메인모델</h3>
+        <p class="work-client">올리브영 단독기획 · 브랜드 앰배서더</p>
+      </a>
+
+      <a class="work-card portrait reveal" data-cat="social" href="#" aria-label="무지개맨션 SNS 광고 모델">
+        <div class="work-thumb">
+          <img src="./assets/no15.jpg" alt="무지개맨션 SNS 광고 모델 스틸컷" class="focus-face" />
+          <div class="work-badge">Ad Model</div>
+          <div class="work-overlay">
+            <div class="work-overlay-text">
+              <span>&lt;무지개맨션&gt; SNS 광고 모델.</span>
+              <span class="work-overlay-arrow"><svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 5H13M13 5L9 1M13 5L9 9" stroke="currentColor" stroke-width="1.2"/></svg></span>
+            </div>
+          </div>
+        </div>
+        <div class="work-meta"><span>무지개맨션</span><span>2025</span></div>
+        <h3 class="work-title">&lt;무지개맨션&gt; SNS 광고</h3>
+        <p class="work-client">SNS 광고 모델</p>
+      </a>
+
+      <a class="work-card reveal reveal-delay-1" data-cat="social" href="#" aria-label="정샘물 등 스킨케어 브랜드 협업">
+        <div class="work-thumb">
+          <img src="./assets/no16.jpg" alt="스킨케어 브랜드 SNS 협업 콘텐츠" />
+          <div class="work-badge">Skincare</div>
+          <div class="work-overlay">
+            <div class="work-overlay-text">
+              <span>정샘물 등 다수 스킨케어 브랜드 SNS 협업.</span>
+              <span class="work-overlay-arrow"><svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 5H13M13 5L9 1M13 5L9 9" stroke="currentColor" stroke-width="1.2"/></svg></span>
+            </div>
+          </div>
+        </div>
+        <div class="work-meta"><span>Skincare Brands</span><span>2025</span></div>
+        <h3 class="work-title">스킨케어 브랜드 협업</h3>
+        <p class="work-client">정샘물 · USNEAR · 어스니어 등</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BRANDS ===================== -->
+<section class="brands" id="brands">
+  <div class="container">
+    <div class="brands-head">
+      <div class="section-label reveal">Ch. 04 — Collaborations</div>
+      <h2 class="brands-heading reveal reveal-delay-1">
+        패션 · 뷰티 · 리빙 · 라이프스타일.<br />
+        <em>지금까지 함께한 브랜드들.</em>
+      </h2>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="tickerTrack">
+      <!-- Populated via JS to guarantee smooth looping -->
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <div class="section-label reveal">Ch. 05 — Contact</div>
+        <h2 class="contact-heading reveal reveal-delay-1">Let's <em>work</em><br />together.</h2>
+        <p class="contact-lead reveal reveal-delay-2">
+          섭외·협업·브랜드 파트너십 문의는 아래 채널로 편하게 연락 주세요.<br />
+          제안서 검토 후 24시간 이내 회신드립니다.
+        </p>
+
+        <div class="contact-details reveal reveal-delay-3">
+          <div class="contact-row">
+            <div class="contact-row-label">Email</div>
+            <a class="contact-row-value" href="mailto:jinifolio@gmail.com">jinifolio@gmail.com
+              <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11L11 3M11 3H5M11 3V9" stroke="currentColor" stroke-width="1.2"/></svg>
+            </a>
+          </div>
+          <div class="contact-row">
+            <div class="contact-row-label">Instagram</div>
+            <a class="contact-row-value" href="https://instagram.com/votipurr" target="_blank" rel="noopener">@votipurr
+              <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11L11 3M11 3H5M11 3V9" stroke="currentColor" stroke-width="1.2"/></svg>
+            </a>
+          </div>
+          <div class="contact-row">
+            <div class="contact-row-label">Based</div>
+            <div class="contact-row-value">Seoul, KR</div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-row-label">Response</div>
+            <div class="contact-row-value">평일 10:00 – 19:00 KST</div>
+          </div>
+        </div>
+      </div>
+
+      <form class="form reveal reveal-delay-2" id="contactForm" novalidate>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="f-name">이름 <span class="req">*</span></label>
+            <input id="f-name" name="name" type="text" placeholder="김서진" required />
+          </div>
+          <div class="form-field">
+            <label for="f-company">회사 · 소속</label>
+            <input id="f-company" name="company" type="text" placeholder="예) Brand Studio" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="f-email">이메일 <span class="req">*</span></label>
+          <input id="f-email" name="email" type="email" placeholder="you@company.com" required />
+        </div>
+        <div class="form-field">
+          <label for="f-date">희망 촬영 · 행사일</label>
+          <input id="f-date" name="date" type="text" placeholder="예) 2026.05.14 / 미정" />
+        </div>
+        <div class="form-field">
+          <label for="f-message">문의 내용 <span class="req">*</span></label>
+          <textarea id="f-message" name="message" rows="4" placeholder="프로젝트 성격, 일정, 예산 등을 간단히 남겨주세요." required></textarea>
+        </div>
+        <button type="submit" class="form-submit">
+          <span id="submitLabel">Send Inquiry</span>
+          <svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 5H13M13 5L9 1M13 5L9 9" stroke="currentColor" stroke-width="1.4"/></svg>
+        </button>
+        <p class="form-note">* 전송 시 기재해주신 이메일로 회신드립니다. 개인정보는 섭외 검토 목적 외에 사용되지 않습니다.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-logo">JI<em>N</em>I<em>.</em></div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#specialties">Specialties</a></li>
+          <li><a href="#work">Featured Work</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="mailto:jinifolio@gmail.com">jinifolio@gmail.com</a></li>
+          <li><a href="https://instagram.com/votipurr" target="_blank" rel="noopener">Instagram — @votipurr</a></li>
+          <li><a href="https://linktr.ee/jinifolio" target="_blank" rel="noopener">linktr.ee/jinifolio</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 JINI. All rights reserved.</div>
+      <div>Shopping Host &amp; MC · Seoul, KR</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  // ---------- Nav scroll ----------
+  const nav = document.getElementById('nav');
+  const onScroll = () => {
+    if (window.scrollY > 32) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // ---------- Mobile menu ----------
+  const toggle = document.getElementById('navToggle');
+  const menu = document.getElementById('mobileMenu');
+  toggle.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    toggle.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  menu.querySelectorAll('[data-close]').forEach(a => {
+    a.addEventListener('click', () => {
+      menu.classList.remove('open');
+      toggle.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    });
+  });
+
+  // ---------- Reveal on scroll ----------
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  revealEls.forEach(el => io.observe(el));
+
+  // ---------- Magnetic CTA ----------
+  const mags = document.querySelectorAll('.magnetic');
+  mags.forEach(el => {
+    el.addEventListener('mousemove', (e) => {
+      const r = el.getBoundingClientRect();
+      const x = e.clientX - (r.left + r.width / 2);
+      const y = e.clientY - (r.top + r.height / 2);
+      el.style.transform = `translate(${x * 0.18}px, ${y * 0.25}px)`;
+    });
+    el.addEventListener('mouseleave', () => {
+      el.style.transform = '';
+    });
+  });
+
+  // ---------- Work filter ----------
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('#workGrid .work-card');
+  filterBtns.forEach(b => {
+    b.addEventListener('click', () => {
+      filterBtns.forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      const f = b.dataset.filter;
+      cards.forEach(c => {
+        const show = f === 'all' || c.dataset.cat === f;
+        if (show) c.classList.remove('hidden');
+        else c.classList.add('hidden');
+      });
+    });
+  });
+
+  // ---------- Contact form (inert demo) ----------
+  const form = document.getElementById('contactForm');
+  const submitLabel = document.getElementById('submitLabel');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      submitLabel.textContent = '필수 항목을 확인해주세요';
+      setTimeout(() => submitLabel.textContent = 'Send Inquiry', 1800);
+      return;
+    }
+    submitLabel.textContent = 'Sending…';
+    setTimeout(() => {
+      submitLabel.textContent = '✓ 문의가 전송되었습니다';
+      form.reset();
+      setTimeout(() => submitLabel.textContent = 'Send Inquiry', 2800);
+    }, 800);
+  });
+
+  // ---------- Ticker ----------
+  const brands = [
+    { name: 'MUSINSA BEAUTY', sub: 'Beauty Platform', italic: false },
+    { name: 'MEDICUBE', sub: 'Skincare', italic: false },
+    { name: 'OAID', sub: 'Beauty', italic: true },
+    { name: 'USNEAR', sub: 'Skincare', italic: false },
+    { name: 'HEATRAS', sub: 'Lifestyle', italic: false },
+    { name: 'LEBOUND', sub: 'Fashion', italic: true },
+    { name: 'ISOI', sub: 'Skincare', italic: false },
+    { name: '정샘물', sub: 'JUNGSAEMMOOL', italic: false },
+    { name: 'ECLMOI', sub: 'Beauty', italic: true },
+    { name: 'NEAR', sub: 'Skincare', italic: false },
+    { name: 'BTN RADIO', sub: 'Broadcasting', italic: false },
+    { name: 'COMME des GARÇONS', sub: 'Fashion', italic: true },
+    { name: 'YOSHIDA PORTER', sub: 'Bag · Accessories', italic: false },
+    { name: 'HANWHA LIFEPLUS', sub: 'Corporate', italic: false },
+    { name: 'LASH', sub: 'Eye Beauty', italic: true },
+    { name: 'OLIVE YOUNG', sub: 'Beauty Retail', italic: false },
+  ];
+  const track = document.getElementById('tickerTrack');
+  const mk = (b) => {
+    const span = document.createElement('span');
+    span.className = 'brand-mark' + (b.italic ? ' italic' : '');
+    span.innerHTML = `${b.name}<span class="sub">${b.sub}</span>`;
+    return span;
+  };
+  const div = () => {
+    const d = document.createElement('span');
+    d.className = 'brand-divider';
+    return d;
+  };
+  // duplicate sequence for seamless loop
+  [...brands, ...brands].forEach((b, i, arr) => {
+    track.appendChild(mk(b));
+    if (i < arr.length - 1) track.appendChild(div());
+  });
+
+  // ---------- Smooth anchor offset ----------
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href');
+      if (id.length <= 1) return;
+      const t = document.querySelector(id);
+      if (!t) return;
+      e.preventDefault();
+      const y = t.getBoundingClientRect().top + window.scrollY - (window.innerWidth < 720 ? 64 : 72);
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    });
+  });
+
+})();
+</script>
+</body>
+</html>
